@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KT AHAMED — Family Directory (Grouped)</title>
+<style>
+  :root{
+    --accent:#2063e6;
+    --bg:#f7fafc;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent-dark:#184ab0;
+  }
+  body{
+    margin:0;
+    font-family: Inter, system-ui, Arial, sans-serif;
+    background:var(--bg);
+    color:#123;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:16px;
+  }
+  header{
+    width:100%;
+    max-width:1200px;
+    background:var(--accent);
+    color:#fff;
+    padding:14px 18px;
+    text-align:center;
+    font-weight:700;
+    font-size:20px;
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  }
+  .photo-section{ margin-top:14px; text-align:center; }
+  .photo-section img{
+    width:210px; height:210px; object-fit:cover; border-radius:12px;
+    box-shadow:0 8px 22px rgba(0,0,0,0.15);
+  }
+  .caption{ margin-top:10px; font-weight:700; color:#0b2440; }
+
+  .top-controls{
+    width:100%;
+    max-width:1200px;
+    margin-top:16px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  select {
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+    font-size:15px;
+    min-width:220px;
+  }
+
+  .container{
+    width:100%;
+    max-width:1200px;
+    margin-top:18px;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+
+  .left {
+    flex:1;
+    background:var(--card);
+    border-radius:10px;
+    padding:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.04);
+    max-height:68vh;
+    overflow:auto;
+  }
+
+  .group-title { font-weight:800; margin-bottom:8px; color:#0b3b66; }
+
+  .member-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 10px;
+    border-radius:8px;
+    margin-bottom:8px;
+    border:1px solid #eef4ff;
+    background:#fff;
+  }
+  .member-num { color:var(--muted); width:56px; font-weight:700; }
+  .member-name { flex:1; margin-left:8px; font-weight:600; }
+
+  .btn {
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:8px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:700;
+  }
+  .btn.secondary { background:#e6eefb; color:var(--accent-dark); font-weight:700; }
+
+  .right {
+    width:380px;
+    min-width:260px;
+    max-width:380px;
+    background:var(--card);
+    border-radius:10px;
+    padding:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  }
+
+  label { font-weight:700; display:block; margin-top:8px; }
+  input[type="text"], input[type="tel"], textarea, select.form {
+    width:100%;
+    padding:8px;
+    margin-top:6px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+    box-sizing:border-box;
+  }
+  textarea { min-height:70px; resize:vertical; }
+
+  .small { font-size:13px; color:var(--muted); margin-top:6px; }
+
+  .saved-card{
+    margin-top:12px;
+    background:#fbfdff;
+    border:1px solid #e6eefb;
+    padding:10px;
+    border-radius:8px;
+  }
+
+  footer{
+    margin-top:18px;
+    width:100%;
+    max-width:1200px;
+    text-align:center;
+    color:#fff;
+    background:var(--accent);
+    padding:10px 12px;
+    border-radius:10px;
+    font-weight:600;
+  }
+
+  @media (max-width:980px){
+    .container{ flex-direction:column; }
+    .right{ width:100%; max-width:none; }
+    .photo-section img{ width:160px; height:160px; }
+  }
+</style>
+</head>
+<body>
+
+<header>KT AHAMED ❤‍🩹 KHADEEJA — Family Directory</header>
+
+<div class="photo-section">
+  <!-- make sure this exact file exists in same folder or update path -->
+  <img src="grantparnts.jpg"Family Photo">
+  <div class="caption">KT AHAMED ❤‍🩹 KHADEEJA – The Roots of Our Family</div>
+</div>
+
+<div class="top-controls">
+  <label style="display:none">Head: </label>
+  <select id="headSelect" aria-label="Select family head">
+    <option value="">-- Select family head --</option>
+    <option value="AYSHA">1. AYSHA</option>
+    <option value="JAMAL">2. JAMAL</option>
+    <option value="SAIFUDHEEN">3. SAIFUDHEEN</option>
+    <option value="BEEFATHIMA">4. BEEFATHIMA</option>
+    <option value="ZAINABI">5. ZAINABI</option>
+    <option value="ISMAIL">6. ISMAIL</option>
+    <option value="SOUDA">7. SOUDA</option>
+    <option value="SABIRA">8. SABIRA</option>
+    <option value="HASSAN">9. HASSAN</option>
+    <option value="MUSTHAFA">10. MUSTHAFA</option>
+    <option value="JASEELA">11. JASEELA</option>
+    <option value="ANEESA">12. ANEESA</option>
+  </select>
+  <button class="btn" id="loadBtn">Show Members</button>
+</div>
+
+<div class="container">
+  <div class="left" id="leftPanel">
+    <div class="small">Select a head and click "Show Members" — members will appear here.</div>
+  </div>
+
+  <div class="right" id="rightPanel">
+    <h3 style="margin:0 0 8px 0;">Member Details</h3>
+    <div class="small">Click "Fill Details" for a member to open the form here. All fields required to save.</div>
+    <div id="formArea" style="margin-top:12px;"></div>
+    <div id="savedArea"></div>
+  </div>
+</div>
+
+<footer>🌿 Made with ❤️ by Thameem Ahmed M.A</footer>
+
+<script>
+/* ===== full group data (heads -> members) EXACTLY as given ===== */
+const families = {
+  "AYSHA": [
+    "AYSHA 1","ABDUL KHADER 1H","NASEEMA 1D1","MOIDEEN 1D1H","MUSHEER 1D1S1","JUMAILA 1D1S1W","MUFEEDA 1D1D1",
+    "NADIRA 1D2","HAMEED 1D2H","MUBASHIR 1D2S1","MUSHRIFA 1D2D2","NOORUL AMEEN 1S1","JAMEELATH SAHIDA 1S1W",
+    "NASHITH 1S1S1","NASHA 1S1D1","NIBA 1S1D2","NUVAIRA 1D3","ABDUL KADER 1D3H","ABDUL GHANI 1D3S1",
+    "GHALIB 1D3S2","GHAZWAN 1D3S3","HAJARA 1D3D1","NOUFAL 1S2","HABEEBA 1S2W","HIBA 1S2D1","HADI 1S2S1"
+  ],
+  "JAMAL": [
+    "JAMAL 2","SAFIYA 2W","JABIR 2S1","SHAHSIL 2S1W","JAIZAL 2S1S1","JAZIM 2S1S2","JABEENA 2D1","KHALEEL 2D1H",
+    "JAZLAN 2D1S1","JAZAH 2D1D1","JILWAH 2D1D2","JOUHAR 2S2","SHABEEBA 2S2W","IMAZ 2S2S1","JAREER 2S3",
+    "THASLEEMA 2S3W"
+  ],
+  "SAIFUDHEEN": [
+    "SAIFUDHEEN 3","SUBAIDA 3W","SHIBLI 3S1","SEJI 3S1W","NILWA 3S1D1","NUNA 3S1D2","SHAMIL 3S2","HAFIZA 3S2W",
+    "HAYA 3S2D1","HYZIN 3S2S1","HARZAN 3S2S2","HYRA 3S2D2","SHAMVEEL 3S3","RAZANA 3S3W","ESHMA 3S3D1",
+    "ELWAN 3S3S1","SHAMA 3D1","NAJEEB 3D1H","NEHZAN 3DS1","NYHA 3DD1","SHOUMAL 3S4","SHIRI 3S4W","SHARU 3S5"
+  ],
+  "BEEFATHIMA": [
+    "BEEFATHIMA 4","JAMALUDHEEN 4 H","FOUSIYA 4 D1","SHAFI 4D1 H","AFTHAB 4D1 S1","JAMALRASHID 4D1 S2","ANSHAD 4D1 S3",
+    "NADA FATHIMA 4D1 D1","SHIHABUDHEEN MJ 4S1","FOUZIYA H 4S1W","SHAWAF 4S1 S1","SHAZA FATHIMA 4S1 D1","SHANIFA 4S1D2",
+    "ABDUL SHUKOOR MJ 4S2","AYSHATH RAMSEENA.4S2W","RIZA FATHIMA 4S2D1","RIHAN 4S2S1","RUVAA KADEEJA 4S2D2",
+    "ZAINABATH SAJIDA 4D2","MANSOOR 4D2H","MIZNA C M 4D2D1","MAFAZ C M 4D2S1","MARZIYA 4D2D2"
+  ],
+  "ZAINABI": [
+    "ZAINABI 5","C MOHAMMED 5H","SAMEERA 5D1","BADRUDEEN 5D1H","SARDARA BAHJATH 5D1D1","JAZEEM 5D1D1H",
+    "AYSHA INAAYA 5D1D1D1","MOHAMMED IMAD 5D1D1S1","ABBAS SILHAN 5D1S1","MOHAMMED SINAN 5D1S2","FATHIMATH SANA 5D1D2",
+    "SALEEM.C 5S1","SHAHINA SALEEM 5S1W","SHANZA ZAINAB 5S1D1","SHIMAZ THAHIRA 5S1D2","SHIHAB .C 5S2",
+    "NABEELA SHIHAB 5S2W","FATHIMA NUZHA 5S2D1","MOHAMMED NUZAIM 5S2S1","NUMA ZAINAB 5S2D2","SHAMSEER.C 5S3",
+    "SHAHINA SHAMSEER 5S3W","MOHAMMED SHADIN 5S3S1","SAFWAN .C 5S4","HUSNA SAFWAN 5S4W","MARIYAM 5S4D1",
+    "NABHAN 5S4S1","SHAMEEM .C 5S5","FAIROOZA SHAMEEM 5S5W","MOHAMMED RAYYAN 5S5S1","AHAMED RAFFAN 5S5S2"
+  ],
+  "ISMAIL": [
+    "ISMAIL 6","FAIZAH 6W"
+  ],
+  "SOUDA": [
+    "SOUDHA 7","MAHIN 7H","BATHOOL 7D1","ASHRAF 7D1H","ASHEERA 7D1D1","ADILA 7D1D2","BASHARA 7D2","FINOS 7D2H",
+    "NEZHA 7D2D1","NYRA 7D2D2"
+  ],
+  "SABIRA": [
+    "SABIRA 8","UMMER 8H","IRFAN 8S1","FATHIMA 8S1W","ADNAN 8S1S1","AMEENA 8S1D1","IMRAN 8S2","JASEERA 8S2W",
+    "RAYAN 8S2S1","RIZA 8S2D1","RIMSHA 8S2D2","IJLAN 8S3","AFEEFA 8S3W","AIZAN 8S3S1","IFRATH 8D1","RABEEB 8D1H",
+    "REEM 8D1D1","RAZAN 8D1S1","ISHWA 8D2"
+  ],
+  "HASSAN": [
+    "HASSAN 9","FASEELA 9W","HANANA 9D1","ARIF 9D1H","HAZEL 9D1D1","HASHIR 9S1","HAFIZ 9S2","HAZIM 9S3"
+  ],
+  "MUSTHAFA": [
+    "MUSTHAFA 10","NAUSHANA 10W","MAZIN 10S1","MIZA 10D1","MINHA 10D2","MIHAL 10S2"
+  ],
+  "JASEELA": [
+    "JASEELA 11","MUSTAQ 11H","MUNAWAR 11S1","MISBAH 11SW","HAWWA 11SD1","DUA 11SD2","MUSFIRA 11D1",
+    "MUJEEB 11DH","ALEEZA 11DD","MUHAJIR 11S2","MUJEERA 11D2"
+  ],
+  "ANEESA": [
+    "ANEESA 12","ASHRAF 12H","THAHSEEM 12S1","THAHANIYA 12D1","THAMEEM 12S2"
+  ]
+};
+
+/* ----- UI references ----- */
+const headSelect = document.getElementById('headSelect');
+const loadBtn = document.getElementById('loadBtn');
+const leftPanel = document.getElementById('leftPanel');
+const formArea = document.getElementById('formArea');
+const savedArea = document.getElementById('savedArea');
+
+/* ----- Load members for selected head ----- */
+loadBtn.addEventListener('click', () => {
+  const key = headSelect.value;
+  if(!key) {
+    leftPanel.innerHTML = `<div class="small" style="padding:8px">Please select a head.</div>`;
+    formArea.innerHTML = '';
+    savedArea.innerHTML = '';
+    return;
+  }
+  renderMembersForHead(key);
+});
+
+function renderMembersForHead(headKey) {
+  const members = families[headKey] || [];
+  let html = `<div class="group-title">Members of ${headKey}</div>`;
+  members.forEach((m, index) => {
+    // preserve provided numbering if in name; show index number also
+    const displayName = m;
+    html += `
+      <div class="member-row">
+        <div style="display:flex;align-items:center;">
+          <div class="member-num">${index+1}.</div>
+          <div class="member-name">${escapeHtml(displayName)}</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="openForm('${headKey}','${escapeJs(displayName)}')">Fill Details</button>
+          <button class="btn secondary" onclick="showSaved('${headKey}','${escapeJs(displayName)}')">Show</button>
+        </div>
+      </div>
+    `;
+  });
+  leftPanel.innerHTML = html;
+  formArea.innerHTML = '';
+  savedArea.innerHTML = '';
+  // scroll to left top
+  leftPanel.scrollTop = 0;
+}
+
+/* ----- Open form for a member (on right panel) ----- */
+function openForm(headKey, memberNameEscaped) {
+  // memberNameEscaped is escaped for JS string; decode for storage/display
+  const memberName = unescapeJs(memberNameEscaped);
+  const key = storageKey(headKey, memberName);
+  const stored = JSON.parse(localStorage.getItem(key)) || {name:'', address:'', blood:'', phone:''};
+
+  formArea.innerHTML = `
+    <h4 style="margin:0 0 6px 0;">Fill details for: <span style="color:#0b3b66">${escapeHtml(memberName)}</span></h4>
+    <div class="small">All fields are required to save.</div>
+
+    <label>Name</label>
+    <input id="inp_name" type="text" value="${escapeHtml(stored.name)}" required>
+
+    <label>Address</label>
+    <textarea id="inp_address" required>${escapeHtml(stored.address)}</textarea>
+
+    <label>Blood Group</label>
+    <input id="inp_blood" type="text" value="${escapeHtml(stored.blood)}" required placeholder="e.g., B+, O-">
+
+    <label>Phone Number</label>
+    <input id="inp_phone" type="tel" value="${escapeHtml(stored.phone)}" required placeholder="Enter phone number">
+
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="btn" id="saveBtn">Save</button>
+      <button class="btn secondary" id="clearBtn">Clear</button>
+    </div>
+    <div id="formMsg" class="small" style="margin-top:8px;color:var(--muted)"></div>
+  `;
+
+  document.getElementById('saveBtn').onclick = () => saveMember(headKey, memberName);
+  document.getElementById('clearBtn').onclick = () => {
+    if(confirm('Clear saved data for ' + memberName + '?')) {
+      localStorage.removeItem(key);
+      openForm(headKey, memberNameEscaped);
+      showSaved(headKey, memberNameEscaped);
+    }
+  };
+
+  // show saved details below form as well
+  showSaved(headKey, memberNameEscaped);
+  formArea.scrollIntoView({behavior:'smooth'});
+}
+
+/* ----- Save member ----- */
+function saveMember(headKey, memberName) {
+  const name = document.getElementById('inp_name').value.trim();
+  const address = document.getElementById('inp_address').value.trim();
+  const blood = document.getElementById('inp_blood').value.trim();
+  const phone = document.getElementById('inp_phone').value.trim();
+
+  const msg = document.getElementById('formMsg');
+  if(!name || !address || !blood || !phone) {
+    msg.textContent = 'Please fill all fields before saving.';
+    return;
+  }
+
+  const key = storageKey(headKey, memberName);
+  const payload = {name, address, blood, phone, updated: new Date().toISOString()};
+  localStorage.setItem(key, JSON.stringify(payload));
+
+  msg.textContent = 'Saved successfully ✔';
+  showSaved(headKey, escapeJs(memberName));
+}
+
+/* ----- Show saved data for a member ----- */
+function showSaved(headKey, memberNameEscaped) {
+  const memberName = unescapeJs(memberNameEscaped);
+  const key = storageKey(headKey, memberName);
+  const stored = JSON.parse(localStorage.getItem(key));
+  if(!stored) {
+    savedArea.innerHTML = `<div class="small">No saved details for <b>${escapeHtml(memberName)}</b>.</div>`;
+    return;
+  }
+  savedArea.innerHTML = `
+    <div>
+      <h4 style="margin:8px 0 6px 0;">Saved for <span style="color:#0b3b66">${escapeHtml(memberName)}</span></h4>
+      <div class="saved-card">
+        <div><b>Name:</b> ${escapeHtml(stored.name)}</div>
+        <div><b>Address:</b> ${escapeHtml(stored.address)}</div>
+        <div><b>Blood Group:</b> ${escapeHtml(stored.blood)}</div>
+        <div><b>Phone:</b> ${escapeHtml(stored.phone)}</div>
+        <div style="margin-top:6px;font-size:12px;color:var(--muted)"><b>Updated:</b> ${new Date(stored.updated).toLocaleString()}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ----- Helpers ----- */
+function storageKey(head, name){
+  return 'fam__' + head.toLowerCase().replace(/\s+/g,'_') + '__' + name.toLowerCase().replace(/\s+/g,'_');
+}
+function escapeHtml(s){
+  if(!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+/* escape for embedding in JS string attribute */
+function escapeJs(s){
+  if(!s) return '';
+  return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"');
+}
+function unescapeJs(s){
+  // s is original before escaping — because we didn't encode complex sequences, we can return s directly
+  // but in varied contexts we'll just return the string as is (caller supplies escaped value)
+  return s;
+}
+
+</script>
+</body>
+</html>
